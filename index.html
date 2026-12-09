@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Learning</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <div class="difficulty-selector">
+        <h3>Рівень складності</h3>
+        <label>
+            <input type="radio" name="difficulty" value="beginner" checked> Початковий
+        </label>
+        <label>
+            <input type="radio" name="difficulty" value="intermediate"> Середній
+        </label>
+        <label>
+            <input type="radio" name="difficulty" value="advanced"> Високий
+        </label>
+    </div>
+
+    <div class="container">
+        <div class="step-counter"><span id="current-step">1</span> / <span id="total-steps">30</span></div>
+        
+        <div class="card" id="word-card">
+            <span id="word-en">Loading...</span>
+            <div class="card-hint">Натисніть на картку для перевірки</div>
+        </div>
+
+        <div class="input-group">
+            <input type="text" id="translation-input" placeholder="Введіть переклад українською..." autocomplete="off">
+            <div class="error-msg" id="validation-error">Поле не може бути порожнім!</div>
+            <button id="btn-skip" class="btn-skip">Пропустити слово</button>
+        </div>
+
+        <div class="stats">
+            <div class="correct">Вірно: <span id="correct-count">0</span></div>
+            <div class="incorrect">Невірно: <span id="incorrect-count">0</span></div>
+            <div class="skipped">Пропущено: <span id="skipped-count-inline">0</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="result-modal">
+    <div class="modal-content">
+        <h2>Тестування завершено</h2>
+        <p>Складність: <strong id="final-difficulty"></strong></p>
+        <p>Ваш результат: <strong id="final-score"></strong> з <span class="total-score-text">30</span></p>
+        <p>Пропущено слів: <strong id="skipped-score" class="skipped-text"></strong></p>
+        <p>Рівень знань: <strong id="knowledge-level"></strong></p>
+        <button class="btn-restart" id="btn-restart">Почати знову</button>
+    </div>
+</div>
+
+</body>
+</html>
